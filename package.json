@@ -1,0 +1,13 @@
+{
+  "name": "qadamdap-scratch",
+  "version": "1.0.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "esbuild": "0.28.2",
+    "jszip": "3.10.2"
+  }
+}

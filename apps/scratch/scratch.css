@@ -1,0 +1,62 @@
+.lp-root{display:flex;flex-direction:column}.sc-box{flex:1;min-height:0;position:relative}.sc-box>div,.sc-box [class*=gui_page-wrapper]{height:100%}.sc-note{white-space:pre-line;background:#fff6dc;border-radius:8px;margin-top:10px;padding:7px 10px;font-size:13px}.sc-note[hidden]{display:none}
+.sc-lock [class*=gui_blocks-wrapper]{pointer-events:none;opacity:.75}
+.sc-few [class*=extension-button-container]{display:none}
+.sc-shut [class*=gui_blocks-wrapper]{pointer-events:none}.sc-shut .blocklyBlockCanvas{opacity:.75}
+[data-lock]::before{content:'';position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;z-index:2;background:#5b6975 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'%3E%3Crect width='18' height='11' x='3' y='11' rx='2'/%3E%3Cpath d='M7 11V7a5 5 0 0 1 10 0v4'/%3E%3C/svg%3E") center/12px no-repeat}
+[data-lock] [class*=delete-button]{display:none}
+/* в уроке: меню «+» — 1 загрузить файл, 2 сюрприз, 3 нарисовать или записать, 4 выбрать из библиотеки */
+.sc-task [class*=action-menu_more-buttons_]>:nth-child(1),.sc-nolib [class*=action-menu_more-buttons_]>:nth-child(2),.sc-nolib [class*=action-menu_more-buttons_]>:nth-child(4),.sc-nopaint [class*=action-menu_more-buttons_]>:nth-child(3){display:none}
+.sc-nolib.sc-nopaint :is([class*=action-menu_menu-container],[role=tab]:not(:first-child),[class*=delete-button]){display:none}
+.sc-nopaint :is([class*=paint-editor_editor-container-top],[class*=paint-editor_mode-selector],[class*=paint-editor_canvas-controls],[class*=sound-editor_row]:first-child,[class*=sound-editor_effect-button]){display:none}
+.sc-nopaint :is([class*=paint-editor_canvas-container],[class*=sound-editor_waveform-container]){pointer-events:none}
+/* телефон и планшет (mobile.js): снимаем запрет редактора быть уже 1024 px */
+.sc-nav,.sc-keys{display:none}.lp-root{grid-row:-2/-1}
+.sc-narrow :is([class*=gui_page-wrapper],[class*=gui_body-wrapper],[class*=gui_flex-wrapper],[class*=gui_editor-wrapper]){min-width:0!important}
+.sc-narrow [class*=gui_editor-wrapper]{flex:1 1 0!important}
+.sc-narrow [class*=gui_watermark]{opacity:.5}
+.sc-keys:not([hidden]){display:flex;justify-content:center;gap:8px;padding:6px 8px;background:#e5f0ff;touch-action:none}
+.sc-keys button{flex:0 1 72px;min-width:38px;height:48px;border:1px solid var(--lp-line);border-bottom-width:3px;border-radius:10px;background:#fff;color:var(--lp-ink);font:600 20px/1 system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}.sc-keys button.on{background:#d5e8ff;border-bottom-width:1px}
+.sc-phone [class*=gui_editor-wrapper]{flex-basis:100%!important}
+.sc-phone:not(.sc-v-stage) [class*=gui_stage-and-target-wrapper],.sc-phone.sc-v-stage [class*=gui_editor-wrapper]{position:absolute!important;left:-3000px;width:100%;height:100%}
+.sc-phone [class*=gui_stage-and-target-wrapper]{flex:1 1 100%!important;padding:8px!important;align-items:stretch}
+.sc-phone [class*=stage-header_stage-header-wrapper]{display:none}
+.sc-phone [class*=stage-wrapper_stage-canvas-wrapper]{width:410px;height:308px;transform:scale(var(--sc-k,1));transform-origin:0 0;margin:0 calc(410px*(var(--sc-k,1) - 1)) calc(308px*(var(--sc-k,1) - 1)) 0}
+/* низкий экран: список спрайтов прокручивается вместе со сценой, внизу — место под свёрнутую карточку */
+.sc-phone [class*=gui_stage-and-target-wrapper]{overflow:hidden auto}.sc-phone [class*=gui_target-wrapper]{flex:1 0 270px!important;zoom:var(--sc-k,1)}.sc-phone.sc-task [class*=gui_target-wrapper]{padding-bottom:46px}
+/* костюмы и звуки: холст и волна сжимаются до экрана, панели инструментов прокручиваются вбок; на телефоне список — лентой снизу (меню «+» открывается вверх). Стили редактора подключаются позже наших, поэтому !important */
+.sc-narrow :is([class*=gui_tabs],[class*=gui_tab-panel],[class*=asset-panel_wrapper],[class*=selector_wrapper]){min-height:0!important}
+.sc-narrow [class*=asset-panel_wrapper]{height:100%;overflow:hidden}
+.sc-narrow [class*=asset-panel_detail-area]{overflow:hidden auto!important;flex:1 1 0!important;width:0;min-width:0}
+.sc-narrow :is([class*=paint-editor_top-align-row],[class*=paint-editor_controls-container],[class*=paint-editor_canvas-container],[class*=sound-editor_editor-container]){min-width:0!important}
+.sc-narrow [class*=paint-editor_controls-container]{flex:1 1 0!important;width:0!important}.sc-narrow [class*=paint-editor_canvas-container]{box-sizing:border-box!important}
+.sc-narrow [class*=paint-editor_editor-container-top]{overflow:auto hidden;max-width:100%;flex:none}
+.sc-narrow [class*=paint-editor_bitmap-button]{min-width:0}.sc-narrow [class*=paint-editor_button-text]{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sc-narrow [class*=paint-editor_zoom-controls]{flex:none}
+.sc-narrow [class*=sound-editor_row]{flex-wrap:wrap;row-gap:10px;max-width:100%}.sc-narrow [class*=sound-editor_waveform-container]{min-width:0;width:100%}
+.sc-phone [class*=asset-panel_wrapper]{flex-direction:column-reverse}
+.sc-phone [class*=asset-panel_detail-area]{width:100%;min-height:0}
+.sc-phone [class*=selector_wrapper]{flex:none;flex-direction:row!important;width:100%!important;height:98px}.sc-phone [class*=selector_list-area]{flex-direction:row!important;overflow:auto hidden!important;height:100%!important;width:auto;flex:1 1 0!important;min-width:0}.sc-phone [class*=selector_list-item]{margin:8px 6px!important}
+.sc-phone [class*=selector_new-buttons]{position:static!important;flex:none;width:72px!important;height:100%}.sc-phone [class*=selector_new-buttons]:before{display:none!important}
+/* окна стоят вне .sc-box: разделы библиотеки — одной строкой с прокруткой */
+@media(max-width:1023px){[class*=modal_full-screen]{width:100vw!important;min-width:0!important}[class*=library_filter-bar_]{flex-wrap:nowrap!important;max-width:100vw;height:auto!important}[class*=library_tag-wrapper]{flex-wrap:nowrap!important;overflow:auto hidden;min-width:0}[class*=library_tag-wrapper]>*{flex:none}}
+@media(pointer:coarse){.__react_component_tooltip{display:none!important}}
+/* телефон боком: место отдаём спрайтам, координаты спрятаны */
+@media(max-height:500px){.sc-narrow:not(.sc-phone) [class*=sprite-info_sprite-info]{display:none}.sc-narrow:not(.sc-phone) [class*=sprite-selector_scroll-wrapper]{height:100%!important}.lp-card .lp-c-body{max-height:calc(var(--lp-c-h,60vh) - 40px)}}
+@media(max-width:700px){
+.sc-nav{display:flex;gap:6px;padding:5px 8px calc(5px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--lp-line);z-index:41}
+.sc-nav button{display:grid;place-items:center;height:48px;border:0;border-radius:10px;background:none;color:#5b6975;font:600 12px/1.2 inherit;font-family:inherit;cursor:pointer}
+.sc-tab{flex:1}.sc-tab[aria-pressed=true]{background:#e2f1f4;color:var(--lp-ac)}.sc-act{flex:0 0 60px;background:#f3f6f8!important}
+.sc-nav button:focus-visible{outline:3px solid #7cc7d6;outline-offset:-2px}
+body:not(.sc-on-stage) .sc-keys{display:none}
+/* карточка задания — листом над нижней полосой, свёрнутая не закрывает кнопки масштаба */
+.sc-body-phone .lp-card{left:8px!important;top:auto!important;bottom:calc(var(--sc-foot,58px) + 8px);width:calc(100vw - 16px)}.sc-body-phone .lp-card.min{width:calc(100vw - 92px)}
+.sc-body-phone.sc-on-stage .lp-card.min{width:calc(100vw - 16px)}
+.sc-body-phone .lp-c-head{cursor:default}.sc-body-phone .lp-c-body{max-height:38vh}
+[class*=library_filter-bar_]{flex-direction:column!important;align-items:stretch!important;padding:8px!important;gap:8px}[class*=library_filter-bar_]>[class*=divider]{display:none}[class*=library_filter-bar-item],[class*=library_filter-input]{width:auto!important;margin:0!important}
+[class*=library_library-scroll-grid]{justify-content:center!important;height:auto!important;flex:1 1 0!important;min-height:0}
+[class*=modal_modal-content]:not([class*=modal_full-screen]){width:calc(100vw - 24px)!important;max-width:600px;margin:60px auto!important}[class*=record-modal_body]{padding:16px!important}
+}
+/* узкий телефон: плитки библиотеки в два столбца */
+@media(max-width:380px){[class*=library-item_library-item_]:not([class*=library-item_featured-item]){width:calc(50% - 12px)!important;max-width:none!important;margin:6px!important}}
+/* телефон боком: окна (переменная, запись звука) — с прокруткой и без большого отступа сверху */
+@media(max-height:500px){[class*=modal_modal-overlay]{overflow:auto}[class*=modal_modal-content]:not([class*=modal_full-screen]){margin:10px auto!important}[class*=record-modal_body]{padding:10px 24px!important}[class*=record-modal_waveform-container],[class*=record-modal_meter-container]{height:120px!important;overflow:hidden}}
+.sc-src{margin:.8em 0 0;font-size:.75em;color:#5b6b7a;overflow-wrap:anywhere}a.sc-src{position:fixed;top:0;right:1rem;z-index:1000;margin:0;line-height:3rem;font-size:.8rem;color:#fff}

@@ -1,0 +1,37 @@
+:root{--lp-ac:#0a7f96;--lp-ink:#16202b;--lp-line:#d5dde4;--lp-bg:#eef2f5;--lp-ok:#15805a;--lp-no:#c0392f}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+/* ровно две строки: шапка и программа. Не добавляй третью — без неё программа не сжимается до своего содержимого */
+body{display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr);font:15px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--lp-ink);background:var(--lp-bg);overflow:hidden}
+.lp-bar{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 10px;background:#fff;border-bottom:1px solid var(--lp-line);min-height:48px;z-index:5}
+.lp-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1 1 0}.lp-n{display:none}
+.lp-say{order:9;flex:1 0 100%;margin:2px -10px -6px;padding:7px 14px;font-weight:600;max-height:24vh;overflow:auto;background:#eef4f7;border-top:1px solid var(--lp-line)}.lp-say:empty{display:none}.lp-say p{margin:0;display:inline}.lp-say.good{color:#0d6646;background:#e2f5ec}.lp-say.low,.lp-say.need{color:#a12c22;background:#fdeceb}.lp-say.mid{color:#7a4f00;background:#fff4d2}
+.lp-btn{font:inherit;font-weight:600;padding:7px 13px;border-radius:9px;border:1px solid var(--lp-line);background:#fff;color:var(--lp-ink);cursor:pointer;white-space:nowrap}
+.lp-btn:hover{border-color:var(--lp-ac)}.lp-btn.primary{background:var(--lp-ac);border-color:var(--lp-ac);color:#fff}.lp-btn:disabled{opacity:.55;cursor:default}.lp-btn:focus-visible{outline:3px solid #7cc7d6;outline-offset:1px}.lp-btn[hidden]{display:none}
+.lp-cond p{margin:0 0 .6em}.lp-cond ul{margin:.2em 0 .8em;padding-left:1.2em}
+.lp-cond code,.lp-say code{background:#eaf1f4;border-radius:4px;padding:0 4px;font-family:Consolas,ui-monospace,monospace}.lp-cond pre{background:#f3f6f8;border-radius:8px;padding:8px;overflow:auto;font:13px/1.4 Consolas,ui-monospace,monospace}
+.lp-cond kbd{border:1px solid var(--lp-line);border-bottom-width:2px;border-radius:5px;padding:0 5px;background:#f8fafb;font:inherit}
+.lp-checks{list-style:none;padding:8px 0 0!important;border-top:1px solid var(--lp-line)}.lp-checks li{padding:3px 0 3px 22px;position:relative}.lp-checks li:before{content:"○";position:absolute;left:2px;color:#7b8a97}.lp-checks li.ok:before{content:"✓";color:var(--lp-ok);font-weight:700}.lp-checks li.no:before{content:"✕";color:var(--lp-no);font-weight:700}
+.lp-hint{background:#fff6dc;border-radius:8px;padding:7px 9px}
+.lp-root{position:relative;min-width:0;min-height:0;overflow:hidden}
+.lp-splash{position:fixed;inset:0;display:grid;place-items:center;background:var(--lp-bg);font-size:18px;z-index:50;text-align:center;padding:20px}
+.lp-win{position:fixed;inset:0;display:grid;place-items:center;background:rgba(16,32,43,.35);z-index:60}.lp-win>div{background:#fff;border-radius:16px;padding:26px 34px;text-align:center}.lp-win b{font-size:28px;color:var(--lp-ok)}.lp-win-b{display:flex;gap:10px;margin-top:16px;justify-content:center}
+@media(max-width:820px){.lp-cond p{margin:0 0 .3em}.lp-cond .lp-btn{padding:4px 10px}.lp-checks{margin:0 0 6px!important;padding-top:4px!important}.lp-btn{padding:8px 11px}}
+@media(max-width:600px){.lp-w,.lp-title{display:none}.lp-n{display:inline}.lp-title:first-child{display:block}.lp-bar .lp-btn:first-child{margin-right:auto}}
+.cm-editor.cm-focused{outline:none!important}
+@media(pointer:coarse){.lp-btn{min-height:42px}}
+/* карточка поверх программы (card.js) */
+.lp-cards .lp-bar{min-height:0;padding:4px 10px}.lp-cards .lp-bar .lp-btn{padding:4px 12px;border-radius:8px}.lp-cards .lp-title{font-size:14px}
+.lp-card{position:fixed;z-index:40;width:min(300px,calc(100vw - 16px));background:#fff;border-radius:12px;box-shadow:0 6px 24px rgba(20,40,70,.28);left:8px;top:60px}.lp-card[hidden],.lp-card [hidden]{display:none}
+.lp-c-head{display:flex;align-items:center;gap:4px;padding:3px 5px 3px 14px;min-height:38px;background:var(--lp-ac);color:#fff;border-radius:12px 12px 0 0;cursor:move;touch-action:none;user-select:none}.lp-card.min .lp-c-head{border-radius:12px}
+.lp-c-name{white-space:nowrap}.lp-c-dots{flex:1;display:flex;justify-content:center;gap:5px}.lp-c-dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.4)}.lp-c-dots i.on{background:#fff}
+.lp-c-b{display:grid;place-items:center;width:32px;height:32px;border:0;border-radius:8px;background:none;color:#fff;cursor:pointer}.lp-c-b:hover{background:rgba(255,255,255,.2)}.lp-card.min .lp-c-b:first-of-type svg{transform:rotate(180deg)}
+.lp-c-body{max-height:var(--lp-c-h,60vh);overflow:auto;padding:12px 16px}.lp-card.min .lp-c-body,.lp-card.min .lp-c-go{display:none}
+.lp-c-page p{margin:0 0 .6em}.lp-card .lp-cond .lp-btn{margin:0 6px 6px 0}.lp-card .lp-say{margin:0 0 10px;padding:8px 10px;border:0;border-radius:8px;max-height:none}
+.lp-c-page code{background:#eaf1f4;border-radius:4px;padding:0 4px;font-family:Consolas,ui-monospace,monospace}.lp-c-page kbd{border:1px solid var(--lp-line);border-bottom-width:2px;border-radius:5px;padding:0 5px;background:#f8fafb;font:inherit}
+.lp-c-code:not(:empty){margin-top:8px;padding:12px;background:#f4f7fb;border-radius:10px;overflow:auto}
+.lp-c-go{position:absolute;top:calc(50% + 2px);display:grid;place-items:center;width:38px;height:38px;border:0;border-radius:50%;background:var(--lp-ac);color:#fff;box-shadow:0 2px 8px rgba(20,40,70,.35);cursor:pointer}.lp-c-go:hover{filter:brightness(1.1)}.lp-c-go.prev{left:-19px}.lp-c-go.next{right:-19px}
+.lp-c-b:focus-visible,.lp-c-go:focus-visible{outline:3px solid #7cc7d6;outline-offset:1px}
+@media(max-width:600px){.lp-c-go.prev{left:-4px}.lp-c-go.next{right:-4px}}
+.lp-c-foot{border-top:1px solid var(--lp-line);padding:6px 16px 8px}.lp-card.min .lp-c-foot{display:none}.lp-c-foot p{margin:4px 0 8px}.lp-c-foot .lp-btn{margin:0 6px 4px 0;padding:5px 12px}.lp-c-foot .danger{background:#b3261e;border-color:#b3261e;color:#fff}
+.lp-c-again{border:0;background:none;padding:4px 0;font:inherit;font-size:14px;color:#5b6975;cursor:pointer}.lp-c-again:hover{color:var(--lp-ac);text-decoration:underline}.lp-c-again:focus-visible{outline:3px solid #7cc7d6;outline-offset:2px}
